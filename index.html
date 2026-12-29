@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Club ֏ — Puntos y Recompensas para Parejas</title>
+  <meta name="description" content="Tienda interactiva de puntos, experiencias, servicios especiales, pases y reglas de juego para parejas." />
+  <meta name="theme-color" content="#FAF6F0" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="brand" id="brandBtn" type="button" aria-label="Ir al inicio">
+        <span class="brand-mark">֏</span>
+        <span class="brand-text">
+          <strong>Nuestro Club</strong>
+          <small>Puntos &amp; Recompensas</small>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button class="nav-tab active" data-view="store" type="button">Tienda</button>
+        <button class="nav-tab" data-view="points" type="button">Puntos y Retos</button>
+        <button class="nav-tab" data-view="rules" type="button">Reglas</button>
+        <button class="nav-tab" data-view="history" type="button">
+          Historial
+          <span class="nav-badge" id="pendingBadge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="header-wallets">
+        <button class="wallet-chip" id="walletBtnA" type="button" title="Configurar billeteras y nombres">
+          <span class="wallet-avatar" id="headerAvatarA">💛</span>
+          <span class="wallet-info">
+            <span class="wallet-name" id="headerNameA">Tú</span>
+            <strong class="wallet-balance" id="headerBalanceA">֏0</strong>
+          </span>
+        </button>
+        <button class="wallet-chip" id="walletBtnB" type="button" title="Configurar billeteras y nombres">
+          <span class="wallet-avatar" id="headerAvatarB">💗</span>
+          <span class="wallet-info">
+            <span class="wallet-name" id="headerNameB">Pareja</span>
+            <strong class="wallet-balance" id="headerBalanceB">֏0</strong>
+          </span>
+        </button>
+        <button class="icon-btn" id="openSettingsBtn" type="button" aria-label="Ajustes y respaldo" title="Ajustes y respaldo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== VIEW: STORE ==================== -->
+    <section id="view-store" class="view active" aria-labelledby="storeTitle">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">Edición de Pareja · Medellín</span>
+          <h1 id="storeTitle">Nuestra tienda de <em>momentos</em> y premios</h1>
+          <p class="hero-sub">
+            Acumula puntos <strong>֏</strong> completando retos y complicidad, luego canjéalos por experiencias,
+            servicios especiales o pases comodín.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroMysteryBtn" type="button">
+              <span>🎲</span> Abrir Mystery Box (֏15)
+            </button>
+            <button class="btn btn-ghost" data-goto="points" type="button">
+              ¿Cómo se ganan los ֏?
+            </button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <strong id="statTotal">29</strong>
+            <span>Opciones</span>
+          </div>
+          <div class="stat-pill">
+            <strong>15</strong>
+            <span>Experiencias</span>
+          </div>
+          <div class="stat-pill">
+            <strong>8</strong>
+            <span>Servicios</span>
+          </div>
+          <div class="stat-pill">
+            <strong>6</strong>
+            <span>Pases</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar: Search, Category Pills, Sort -->
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Buscar premio, plan o condición..." autocomplete="off" />
+          <button id="clearSearchBtn" class="clear-search" type="button" hidden aria-label="Limpiar búsqueda">×</button>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="sort-wrap" aria-label="Ordenar catálogo">
+            <span class="sr-only">Ordenar</span>
+            <select id="sortSelect">
+              <option value="default">Orden original</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="lead-asc">Menor anticipación</option>
+              <option value="alpha">Alfabético (A–Z)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="category-chips" role="tablist" aria-label="Categorías de la tienda">
+        <button class="chip active" data-cat="all" role="tab" aria-selected="true" type="button">
+          Todo <span class="chip-count" id="countAll">29</span>
+        </button>
+        <button class="chip" data-cat="experiencias" role="tab" aria-selected="false" type="button">
+          ✨ Experiencias <span class="chip-count" id="countExp">15</span>
+        </button>
+        <button class="chip" data-cat="servicios" role="tab" aria-selected="false" type="button">
+          💌 Servicios <span class="chip-count" id="countSrv">8</span>
+        </button>
+        <button class="chip" data-cat="pases" role="tab" aria-selected="false" type="button">
+          🃏 Pases y Comodines <span class="chip-count" id="countPass">6</span>
+        </button>
+      </div>
+
+      <!-- Grid -->
+      <div id="catalogGrid" class="catalog-grid" aria-live="polite"></div>
+
+      <div id="emptyCatalog" class="empty-state" hidden>
+        <div class="empty-emoji">🔍</div>
+        <h3>No encontramos premios con ese filtro</h3>
+        <p>Prueba otra palabra clave o vuelve a mostrar toda la tienda.</p>
+        <button class="btn btn-ghost" id="resetFiltersBtn" type="button">Ver toda la tienda</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: POINTS & CHALLENGES ==================== -->
+    <section id="view-points" class="view" aria-labelledby="pointsTitle">
+      <div class="section-intro">
+        <span class="eyebrow">Sistema de puntuación</span>
+        <h2 id="pointsTitle">¿Qué es un <em>֏</em> y cómo se gana?</h2>
+        <p id="currencyTagline" class="section-sub"></p>
+      </div>
+
+      <div class="pillars-grid" id="currencyPillars"></div>
+
+      <!-- Price Range Guide -->
+      <div class="range-card">
+        <div class="range-card-header">
+          <h3>Referencia de valor en nuestra tienda</h3>
+          <span class="muted">Para saber cuánto ahorrar según tu meta</span>
+        </div>
+        <div class="range-grid" id="currencyRanges"></div>
+      </div>
+
+      <!-- Earning Activities -->
+      <div class="subsection-head">
+        <div>
+          <span class="eyebrow eyebrow-sage">Sumar puntos</span>
+          <h3>Actividades para ganar ֏</h3>
+          <p class="muted">Cada actividad incluye su criterio exacto para considerarse ganada sin malentendidos.</p>
+        </div>
+        <button class="btn btn-sage" id="openCustomPointBtn" type="button">+ Bono o ajuste manual</button>
+      </div>
+
+      <div class="activities-grid" id="earningList"></div>
+
+      <!-- Penalties -->
+      <div class="subsection-head subsection-head-penalty">
+        <div>
+          <span class="eyebrow eyebrow-rose">Penalizaciones del juego</span>
+          <h3>Cómo se pueden perder ֏</h3>
+          <p class="muted">Las penalizaciones son 100% exclusivas dentro del juego. Nunca aplican por salud, trabajo, cansancio ni imprevistos reales.</p>
+        </div>
+      </div>
+
+      <div class="penalties-grid" id="penaltyList"></div>
+    </section>
+
+    <!-- ==================== VIEW: RULES ==================== -->
+    <section id="view-rules" class="view" aria-labelledby="rulesTitle">
+      <div class="section-intro">
+        <span class="eyebrow">Acuerdos de pareja</span>
+        <h2 id="rulesTitle">Reglas generales de la <em>tienda</em></h2>
+        <p class="section-sub">Para que el juego siga siendo divertido, justo y lleno de cariño para los dos.</p>
+      </div>
+
+      <div class="rules-list" id="rulesList"></div>
+
+      <div class="info-split">
+        <article class="info-box">
+          <h3>🃏 Guía rápida de los pases</h3>
+          <ul class="compact-list">
+            <li><strong>🩵 Free Pass:</strong> invierte roles usando un servicio de tu propia tienda al precio original. <em>Excluye Cata de Vinos y Clases de Baile.</em></li>
+            <li><strong>🔄 Reverse Card:</strong> paga <strong>֏10 + el precio del servicio</strong> para convertirlo en una actividad juntos.</li>
+            <li><strong>🌟 Golden Ticket (֏60):</strong> crea un premio nuevo que aún no exista. Máximo 1 por mes.</li>
+            <li><strong>🎲 Mystery Box (֏15):</strong> premio al azar entre ֏15 y ֏30 con derecho a cambiar el resultado 1 vez.</li>
+            <li><strong>👑 Tú decides (֏25):</strong> control total durante una salida de máximo 4 horas.</li>
+            <li><strong>🤝 Team Pass:</strong> junten los ֏ de ambas billeteras acordando cuánto aporta cada uno.</li>
+          </ul>
+        </article>
+
+        <article class="info-box">
+          <h3>💾 Guardado y uso en GitHub Pages</h3>
+          <p>
+            Esta aplicación funciona 100% en el navegador (sin necesidad de servidores pagos). Todos los saldos, nombres y canjes se guardan automáticamente en tu dispositivo.
+          </p>
+          <p>
+            Si quieren compartir el mismo estado entre dos celulares, usen los botones de <strong>Exportar respaldo</strong> e <strong>Importar respaldo</strong> en Ajustes.
+          </p>
+          <button class="btn btn-ghost" id="rulesOpenSettingsBtn" type="button">Abrir ajustes y respaldo</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: HISTORY ==================== -->
+    <section id="view-history" class="view" aria-labelledby="historyTitle">
+      <div class="section-intro">
+        <span class="eyebrow">Billetera y reservas</span>
+        <h2 id="historyTitle">Historial de <em>canjes</em> y puntos</h2>
+        <p class="section-sub">Administra tus premios pendientes, recuerda lo que ya disfrutaron y revisa cada movimiento de ֏.</p>
+      </div>
+
+      <div class="wallet-summary-grid">
+        <div class="wallet-big-card">
+          <div class="wb-top">
+            <span class="wb-avatar" id="histAvatarA">💛</span>
+            <div>
+              <span class="muted">Billetera</span>
+              <h3 id="histNameA">Tú</h3>
+            </div>
+          </div>
+          <div class="wb-balance" id="histBalanceA">֏0</div>
+          <div class="wb-actions">
+            <button class="btn btn-sm btn-sage" data-quick-partner="A" data-quick-mode="earn" type="button">+ Sumar</button>
+            <button class="btn btn-sm btn-ghost" data-quick-partner="A" data-quick-mode="penalty" type="button">− Restar</button>
+          </div>
+        </div>
+
+        <div class="wallet-big-card">
+          <div class="wb-top">
+            <span class="wb-avatar" id="histAvatarB">💗</span>
+            <div>
+              <span class="muted">Billetera</span>
+              <h3 id="histNameB">Pareja</h3>
+            </div>
+          </div>
+          <div class="wb-balance" id="histBalanceB">֏0</div>
+          <div class="wb-actions">
+            <button class="btn btn-sm btn-sage" data-quick-partner="B" data-quick-mode="earn" type="button">+ Sumar</button>
+            <button class="btn btn-sm btn-ghost" data-quick-partner="B" data-quick-mode="penalty" type="button">− Restar</button>
+          </div>
+        </div>
+
+        <div class="wallet-big-card wallet-big-combined">
+          <div class="wb-top">
+            <span class="wb-avatar">🤝</span>
+            <div>
+              <span class="muted">Fondo conjunto</span>
+              <h3>Team Pass</h3>
+            </div>
+          </div>
+          <div class="wb-balance" id="histBalanceTotal">֏0</div>
+          <p class="wb-note">Suma disponible si deciden unir puntos para una gran experiencia.</p>
+        </div>
+      </div>
+
+      <div class="subsection-head">
+        <div>
+          <h3>🎟️ Vales y reservas</h3>
+          <p class="muted">Marca los premios como disfrutados o cancélalos para devolver automáticamente los ֏.</p>
+        </div>
+      </div>
+      <div id="vouchersList" class="vouchers-list"></div>
+
+      <div class="subsection-head">
+        <div>
+          <h3>📒 Registro de movimientos</h3>
+          <p class="muted">Cada punto ganado, canjeado o ajustado queda guardado aquí.</p>
+        </div>
+        <div class="filter-inline">
+          <select id="historyFilterPartner" aria-label="Filtrar por persona">
+            <option value="all">Ambos</option>
+            <option value="A">Persona 1</option>
+            <option value="B">Persona 2</option>
+          </select>
+          <select id="historyFilterType" aria-label="Filtrar por tipo">
+            <option value="all">Todo tipo</option>
+            <option value="earn">Ganados</option>
+            <option value="redeem">Canjes</option>
+            <option value="penalty">Penalizaciones</option>
+            <option value="refund">Devoluciones</option>
+          </select>
+        </div>
+      </div>
+      <div id="transactionsList" class="transactions-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Hecho con cariño para jugar juntos · Moneda simbólica <strong>֏</strong></p>
+      <button class="link-btn" id="footerBackupBtn" type="button">Respaldar datos</button>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <button class="mobile-nav-btn active" data-view="store" type="button">
+      <span class="m-icon">🛍️</span>
+      <span>Tienda</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="points" type="button">
+      <span class="m-icon">✨</span>
+      <span>Puntos</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="rules" type="button">
+      <span class="m-icon">📜</span>
+      <span>Reglas</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="history" type="button">
+      <span class="m-icon">🎟️</span>
+      <span>Historial</span>
+      <span class="mobile-badge" id="mobilePendingBadge" hidden>0</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: ITEM DETAIL & REDEEM ==================== -->
+  <div class="modal-backdrop" id="itemModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalItemTitle">
+    <div class="modal-card modal-lg">
+      <button class="modal-close" data-close-modal="itemModal" type="button" aria-label="Cerrar">×</button>
+      <div id="itemModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MYSTERY BOX ==================== -->
+  <div class="modal-backdrop" id="mysteryModal" hidden role="dialog" aria-modal="true" aria-labelledby="mysteryTitle">
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal="mysteryModal" type="button" aria-label="Cerrar">×</button>
+      <div class="modal-header-clean">
+        <span class="eyebrow">🎲 Pases especiales · ֏15</span>
+        <h3 id="mysteryTitle">Mystery Box</h3>
+        <p class="muted">Obtén al azar un premio valorado entre <strong>֏15 y ֏30</strong>. Tienes derecho a cambiar una vez el resultado.</p>
+      </div>
+
+      <div class="mystery-who">
+        <span class="label-sm">¿Quién abre la caja?</span>
+        <div class="segmented" id="mysteryPartnerSelect"></div>
+      </div>
+
+      <div class="mystery-stage" id="mysteryStage">
+        <div class="mystery-box-emoji" id="mysteryEmoji">🎁</div>
+        <div class="mystery-box-label" id="mysteryResultTitle">¿Listo para tu sorpresa?</div>
+        <div class="mystery-box-sub" id="mysteryResultSub">Hay 14 premios posibles entre ֏15 y ֏30</div>
+      </div>
+
+      <div class="mystery-controls" id="mysteryControls">
+        <button class="btn btn-primary btn-block" id="mysterySpinBtn" type="button">Abrir por ֏15</button>
+      </div>
+
+      <details class="mystery-pool">
+        <summary>Ver los premios posibles en la caja (֏15 – ֏30)</summary>
+        <div id="mysteryPoolList" class="pool-chips"></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QUICK LOG POINT / PENALTY ==================== -->
+  <div class="modal-backdrop" id="logModal" hidden role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal="logModal" type="button" aria-label="Cerrar">×</button>
+      <div class="modal-header-clean">
+        <span class="eyebrow" id="logModalEyebrow">Registrar movimiento</span>
+        <h3 id="logModalTitle">Sumar puntos</h3>
+        <p class="muted" id="logModalDesc"></p>
+      </div>
+      <form id="logForm" class="form-stack">
+        <div class="field" id="logPartnerField">
+          <label>¿Para quién aplica?</label>
+          <div class="segmented" id="logPartnerOptions"></div>
+        </div>
+        <div class="field" id="logAmountField">
+          <label for="logAmountInput">Cantidad de ֏</label>
+          <input id="logAmountInput" type="number" step="1" min="1" max="500" required />
+        </div>
+        <div class="field" id="logLabelField">
+          <label for="logLabelInput">Concepto</label>
+          <input id="logLabelInput" type="text" maxlength="80" placeholder="Ej: Bono de aniversario, reto semanal..." required />
+        </div>
+        <div class="field">
+          <label for="logNoteInput">Nota o evidencia (opcional)</label>
+          <input id="logNoteInput" type="text" maxlength="120" placeholder="Ej: Partida de Catan del sábado" />
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-ghost" data-close-modal="logModal" type="button">Cancelar</button>
+          <button class="btn btn-primary" id="logSubmitBtn" type="submit">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SETTINGS & BACKUP ==================== -->
+  <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal="settingsModal" type="button" aria-label="Cerrar">×</button>
+      <div class="modal-header-clean">
+        <span class="eyebrow">Configuración</span>
+        <h3 id="settingsTitle">Pareja y respaldo</h3>
+        <p class="muted">Personaliza los nombres y emojis de las dos billeteras, o sincroniza datos entre celulares.</p>
+      </div>
+
+      <form id="settingsForm" class="form-stack">
+        <div class="two-col">
+          <div class="field">
+            <label for="setNameA">Nombre persona 1</label>
+            <input id="setNameA" type="text" maxlength="20" required />
+          </div>
+          <div class="field">
+            <label for="setAvatarA">Emoji 1</label>
+            <input id="setAvatarA" type="text" maxlength="4" required />
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="setNameB">Nombre persona 2</label>
+            <input id="setNameB" type="text" maxlength="20" required />
+          </div>
+          <div class="field">
+            <label for="setAvatarB">Emoji 2</label>
+            <input id="setAvatarB" type="text" maxlength="4" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-block" type="submit">Guardar nombres</button>
+        </div>
+      </form>
+
+      <hr class="divider" />
+
+      <div class="backup-section">
+        <h4>Sincronizar o respaldar</h4>
+        <p class="muted">Los datos se guardan localmente en este navegador. Descarga un archivo JSON para pasarlo al celular de tu pareja o guardar copia.</p>
+        <div class="backup-btns">
+          <button class="btn btn-ghost" id="exportDataBtn" type="button">⬇ Exportar respaldo</button>
+          <label class="btn btn-ghost file-btn">
+            ⬆ Importar respaldo
+            <input id="importDataInput" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+        <button class="link-danger" id="resetAllBtn" type="button">Reiniciar saldos e historial a cero</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
