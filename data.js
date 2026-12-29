@@ -592,7 +592,7 @@ const CURRENCY_INFO = {
   ]
 };
 
-// 10 actividades para ganar puntos con definición exacta de cuándo cuentan
+// 11 actividades para ganar puntos con definición exacta de cuándo cuentan
 const EARNING_ACTIVITIES = [
   {
     id: 'earn-mesa',
@@ -693,10 +693,20 @@ const EARNING_ACTIVITIES = [
     shortWhat: 'Cumplir un objetivo grande y sostenido durante todo un mes calendario.',
     criteria: 'Se considera ganado al finalizar el mes habiendo cumplido el criterio exacto pactado el día 1 (por ejemplo, constancia mínima del 80–100% o lograr un hito concreto) con verificación de ambos.',
     example: 'Ejemplo: Completar un mes de hábito saludable, terminar un proyecto creativo o ahorrar para una meta acordada.'
+  },
+  {
+    id: 'earn-iniciativa',
+    emoji: '💡',
+    title: 'Tomar la iniciativa en planes juntos',
+    points: 2,
+    both: false,
+    shortWhat: 'Proponer, organizar o sacar adelante un plan para compartir en pareja sin esperar a que el otro lo haga.',
+    criteria: 'Se considera ganado cuando propones una idea concreta (actividad, día u horario) y ambos acuerdan realizarla o se concreta efectivamente. No aplica para preguntas vagas como "¿qué hacemos hoy?".',
+    example: 'Ejemplo: Proponer y coordinar una salida a comer, armar una noche de película o planear una escapada de domingo.'
   }
 ];
 
-// 5 penalizaciones exclusivas dentro del juego
+// 7 penalizaciones exclusivas dentro del juego
 const PENALTIES = [
   {
     id: 'pen-apuesta',
@@ -737,6 +747,22 @@ const PENALTIES = [
     points: -3,
     shortWhat: 'Romper una condición clara y específica de un desafío en curso.',
     criteria: 'Aplica solo si la regla estaba claramente acordada desde el principio y se incumple durante el reto (ej: mirar el celular en una noche sin pantallas).'
+  },
+  {
+    id: 'pen-acuerdo',
+    emoji: '🤝',
+    title: 'No cumplir con un acuerdo',
+    points: -3,
+    shortWhat: 'Incumplir un compromiso o acuerdo previamente pactado entre los dos.',
+    criteria: 'Aplica cuando ambos confirmaron claramente un acuerdo y una de las partes no lo cumple sin avisar ni renegociarlo antes. No aplica ante emergencias o fuerza mayor.'
+  },
+  {
+    id: 'pen-tarde',
+    emoji: '⏰',
+    title: 'Llegar tarde a algo sin avisar',
+    points: -3,
+    shortWhat: 'Presentarse después de la hora acordada a un plan, cita o compromiso sin dar aviso previo.',
+    criteria: 'Aplica cuando hay una hora confirmada, se llega tarde sin enviar mensaje ni llamada avisando antes de la hora pactada. No aplica por emergencias reales.'
   }
 ];
 
