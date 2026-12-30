@@ -4,11 +4,12 @@ Aplicación web estática (HTML, CSS y JavaScript puro) pensada para publicarse 
 
 ## ✨ Qué incluye
 
-- **Tienda completa (29 opciones):**
-  - **15 Experiencias** (`֏10` a `֏150`)
-  - **8 Servicios especiales** con descripción completa, pasos (*¿Cómo funciona?*), condiciones y horarios
+- **Tienda completa (33 opciones):**
+  - **15 Experiencias (él)** (`֏10` a `֏150`)
+  - **8 Servicios especiales (él)** con descripción completa, pasos (*¿Cómo funciona?*), condiciones y horarios
+  - **4 Premios de ella** (con precio por definir hasta acordarlo en pareja)
   - **6 Pases y Comodines interactivos:** Free Pass (excluye cata de vinos y clases de baile), Reverse Card (`+֏10`), Golden Ticket, Mystery Box interactiva (`֏15–֏30` con 1 cambio permitido), Tú decides y Team Pass (reparto de puntos entre ambos).
-- **Sección "Puntos y Retos":** explica qué es un `֏`, su escala de valor, las **11 formas de ganar puntos** con el criterio exacto para considerarlas ganadas y las **7 penalizaciones** dentro del juego.
+- **Sección "Puntos y Retos":** explica qué es un `֏`, su escala de valor, las **12 formas de ganar puntos** con el criterio exacto para considerarlas ganadas y las **7 penalizaciones** dentro del juego.
 - **Reglas generales** y guía rápida de los pases.
 - **Billetera doble e historial:** nombres y emojis editables, registro rápido de puntos (individual o para ambos automáticamente), vales pendientes/disfrutados/cancelados con reembolso automático y respaldo JSON (`Exportar` / `Importar`).
 

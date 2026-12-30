@@ -235,11 +235,19 @@
 
     // Update counts
     const all = DATA.CATALOG_ITEMS;
+    const expCount = all.filter((i) => i.category === 'experiencias').length;
+    const srvCount = all.filter((i) => i.category === 'servicios').length;
+    const ellaCount = all.filter((i) => i.category === 'ella').length;
+    const passCount = all.filter((i) => i.category === 'pases').length;
     document.getElementById('statTotal').textContent = all.length;
+    document.getElementById('statHim').textContent = expCount + srvCount;
+    document.getElementById('statHer').textContent = ellaCount;
+    document.getElementById('statPass').textContent = passCount;
     document.getElementById('countAll').textContent = all.length;
-    document.getElementById('countExp').textContent = all.filter((i) => i.category === 'experiencias').length;
-    document.getElementById('countSrv').textContent = all.filter((i) => i.category === 'servicios').length;
-    document.getElementById('countPass').textContent = all.filter((i) => i.category === 'pases').length;
+    document.getElementById('countExp').textContent = expCount;
+    document.getElementById('countSrv').textContent = srvCount;
+    document.getElementById('countElla').textContent = ellaCount;
+    document.getElementById('countPass').textContent = passCount;
 
     if (!items.length) {
       grid.innerHTML = '';
@@ -251,7 +259,13 @@
     grid.innerHTML = items
       .map((item) => {
         const catClass =
-          item.category === 'experiencias' ? 'exp' : item.category === 'servicios' ? 'srv' : 'pass';
+          item.category === 'experiencias'
+            ? 'exp'
+            : item.category === 'servicios'
+              ? 'srv'
+              : item.category === 'ella'
+                ? 'ella'
+                : 'pass';
         const priceText = item.priceLabel || fmtPoints(item.price);
         const isVar = item.price === null || Boolean(item.priceLabel);
         return `
@@ -287,7 +301,14 @@
     if (!item) return;
 
     const body = document.getElementById('itemModalBody');
-    const emojiClass = item.category === 'servicios' ? 'srv' : item.category === 'pases' ? 'pass' : '';
+    const emojiClass =
+      item.category === 'servicios'
+        ? 'srv'
+        : item.category === 'ella'
+          ? 'ella'
+          : item.category === 'pases'
+            ? 'pass'
+            : '';
     const priceText = item.priceLabel || fmtPoints(item.price);
 
     const howHtml = item.howItWorks
@@ -366,6 +387,16 @@
         `
         : '';
 
+      const needsCustomPrice = item.price === null && !item.passType;
+      const customPriceHtml = needsCustomPrice
+        ? `
+          <div class="field" style="margin-bottom:10px;">
+            <label for="redeemCustomPriceInput">Precio acordado en ֏ (pendiente por definir)</label>
+            <input id="redeemCustomPriceInput" type="number" min="1" max="500" step="1" placeholder="Ej: 30" />
+          </div>
+        `
+        : '';
+
       const canReverseToggle = item.category !== 'pases';
       const canTeamToggle = item.passType !== 'team-pass';
 
@@ -373,6 +404,7 @@
         <div class="redeem-box">
           <h4>Canjear este premio</h4>
           ${targetSelectHtml}
+          ${customPriceHtml}
 
           <div class="field" id="redeemBuyerField" style="margin-bottom:10px; ${item.passType === 'team-pass' ? 'display:none;' : ''}">
             <label>¿Quién canjea?</label>
@@ -440,7 +472,7 @@
       <div class="detail-hero">
         <div class="detail-emoji ${emojiClass}">${esc(item.emoji)}</div>
         <div>
-          <span class="cat-tag ${item.category === 'experiencias' ? 'exp' : item.category === 'servicios' ? 'srv' : 'pass'}">${esc(item.categoryLabel)}</span>
+          <span class="cat-tag ${item.category === 'experiencias' ? 'exp' : item.category === 'servicios' ? 'srv' : item.category === 'ella' ? 'ella' : 'pass'}">${esc(item.categoryLabel)}</span>
           <h2 id="modalItemTitle">${esc(item.title)}</h2>
           <span class="price-pill ${item.price === null ? 'variable' : ''}">${esc(priceText)}</span>
         </div>
@@ -465,6 +497,7 @@
     // Wire up interactive calculation
     let selectedBuyer = 'A';
     const targetSel = document.getElementById('redeemTargetSelect');
+    const customPriceEl = document.getElementById('redeemCustomPriceInput');
     const buyerField = document.getElementById('redeemBuyerField');
     const reverseChk = document.getElementById('toggleReverseCard');
     const teamChk = document.getElementById('toggleTeamPass');
@@ -489,20 +522,31 @@
         return { chosen, total: chosen?.price || 0, label: `Team Pass: ${chosen?.title}` };
       }
       const extraReverse = reverseChk?.checked ? 10 : 0;
+      const basePrice = customPriceEl
+        ? Math.max(0, parseInt(customPriceEl.value, 10) || 0)
+        : (item.price || 0);
       return {
         chosen: item,
-        total: (item.price || 0) + extraReverse,
+        total: basePrice + extraReverse,
+        basePrice,
         label: extraReverse ? `${item.title} (+ Reverse Card)` : item.title
       };
     }
 
     function updateRedeemUI(resetSlider = false) {
-      const { total } = getBaseItemAndPrice();
+      const { total, basePrice } = getBaseItemAndPrice();
       const isTeam = item.passType === 'team-pass' || Boolean(teamChk?.checked);
 
       buyerField.style.display = isTeam ? 'none' : '';
       splitBox.hidden = !isTeam;
-      totalEl.textContent = fmtPoints(total);
+      totalEl.textContent = customPriceEl && !basePrice ? 'Por definir' : fmtPoints(total);
+
+      if (customPriceEl && !basePrice) {
+        warnEl.textContent = 'Escribe primero el precio en ֏ que acordaron para este premio.';
+        warnEl.hidden = false;
+        confirmBtn.disabled = true;
+        return;
+      }
 
       if (isTeam) {
         const prevMax = Number(splitRange.max);
@@ -553,6 +597,7 @@
     });
 
     targetSel?.addEventListener('change', () => updateRedeemUI(true));
+    customPriceEl?.addEventListener('input', () => updateRedeemUI(true));
     reverseChk?.addEventListener('change', () => updateRedeemUI(true));
     teamChk?.addEventListener('change', () => updateRedeemUI(true));
     splitRange?.addEventListener('input', () => updateRedeemUI(false));

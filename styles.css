@@ -686,6 +686,11 @@ body {
   border-color: #E4D7E4;
 }
 
+.item-card.cat-ella {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F6F3 100%);
+  border-color: #CEE0D7;
+}
+
 .card-top {
   display: flex;
   align-items: flex-start;
@@ -707,6 +712,7 @@ body {
 
 .item-card.cat-experiencias .card-emoji { background: var(--rose-soft); }
 .item-card.cat-servicios .card-emoji { background: var(--gold-soft); }
+.item-card.cat-ella .card-emoji { background: var(--sage-soft); }
 .item-card.cat-pases .card-emoji { background: var(--plum-soft); }
 
 .price-pill {
@@ -747,6 +753,7 @@ body {
 
 .cat-tag.exp { color: var(--rose); }
 .cat-tag.srv { color: #9C6E21; }
+.cat-tag.ella { color: var(--sage); }
 .cat-tag.pass { color: var(--plum); }
 
 .mini-badge {
@@ -1540,6 +1547,7 @@ body {
 }
 
 .detail-emoji.srv { background: var(--gold-soft); }
+.detail-emoji.ella { background: var(--sage-soft); }
 .detail-emoji.pass { background: var(--plum-soft); }
 
 .detail-hero h2 {

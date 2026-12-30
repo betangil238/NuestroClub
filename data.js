@@ -6,7 +6,7 @@ const CATALOG_ITEMS = [
   {
     id: 'cine-estrellas',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🎬',
     title: 'Cine bajo las estrellas',
     price: 20,
@@ -21,7 +21,7 @@ const CATALOG_ITEMS = [
   {
     id: 'cita-misteriosa',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🔮',
     title: 'Cita misteriosa',
     price: 45,
@@ -39,7 +39,7 @@ const CATALOG_ITEMS = [
   {
     id: 'artistas-por-un-dia',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🎨',
     title: 'Artistas por un día',
     price: 25,
@@ -54,7 +54,7 @@ const CATALOG_ITEMS = [
   {
     id: 'sesion-fotografica',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '📸',
     title: 'Sesión fotográfica',
     price: 30,
@@ -69,7 +69,7 @@ const CATALOG_ITEMS = [
   {
     id: 'picnic-romantico',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🧺',
     title: 'Picnic romántico',
     price: 30,
@@ -87,7 +87,7 @@ const CATALOG_ITEMS = [
   {
     id: 'serenata-privada',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🎹',
     title: 'Serenata privada',
     price: 40,
@@ -102,7 +102,7 @@ const CATALOG_ITEMS = [
   {
     id: 'laboratorio-helados',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🍦',
     title: 'Laboratorio de helados',
     price: 25,
@@ -117,7 +117,7 @@ const CATALOG_ITEMS = [
   {
     id: 'cocineros-por-un-dia',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🍝',
     title: 'Cocineros por un día',
     price: 20,
@@ -132,7 +132,7 @@ const CATALOG_ITEMS = [
   {
     id: 'amanecer-juntos',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🌄',
     title: 'Amanecer juntos',
     price: 25,
@@ -150,7 +150,7 @@ const CATALOG_ITEMS = [
   {
     id: 'carta-personalizada',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '💌',
     title: 'Carta personalizada',
     price: 15,
@@ -165,7 +165,7 @@ const CATALOG_ITEMS = [
   {
     id: 'turistas-ciudad',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🗺️',
     title: 'Turistas en nuestra ciudad',
     price: 30,
@@ -180,7 +180,7 @@ const CATALOG_ITEMS = [
   {
     id: 'noche-desafios',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🏆',
     title: 'Noche de desafíos',
     price: 10,
@@ -195,7 +195,7 @@ const CATALOG_ITEMS = [
   {
     id: 'planta-juntos',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🪴',
     title: 'Algo que crezca con nosotros',
     price: 20,
@@ -210,7 +210,7 @@ const CATALOG_ITEMS = [
   {
     id: 'regalo-misterioso',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🎁',
     title: 'Regalo misterioso',
     price: 30,
@@ -225,7 +225,7 @@ const CATALOG_ITEMS = [
   {
     id: 'escapada-finde',
     category: 'experiencias',
-    categoryLabel: 'Experiencias',
+    categoryLabel: 'Experiencias · Él',
     emoji: '🧭',
     title: 'Escapada de fin de semana',
     price: 150,
@@ -246,7 +246,7 @@ const CATALOG_ITEMS = [
   {
     id: 'cena-exclusiva',
     category: 'servicios',
-    categoryLabel: 'Servicios',
+    categoryLabel: 'Servicios · Él',
     emoji: '✨',
     title: 'Cena Exclusiva en Casa',
     price: 30,
@@ -269,7 +269,7 @@ const CATALOG_ITEMS = [
   {
     id: 'masaje-relajante',
     category: 'servicios',
-    categoryLabel: 'Servicios',
+    categoryLabel: 'Servicios · Él',
     emoji: '🌿',
     title: 'Masaje Relajante de Cuerpo Completo',
     price: 30,
@@ -292,7 +292,7 @@ const CATALOG_ITEMS = [
   {
     id: 'desayuno-cama',
     category: 'servicios',
-    categoryLabel: 'Servicios',
+    categoryLabel: 'Servicios · Él',
     emoji: '🌸',
     title: 'Desayuno en la Cama',
     price: 15,
@@ -315,7 +315,7 @@ const CATALOG_ITEMS = [
   {
     id: 'cata-vinos-cervezas',
     category: 'servicios',
-    categoryLabel: 'Servicios',
+    categoryLabel: 'Servicios · Él',
     emoji: '🍷',
     title: 'Cata de Vinos o Cervezas en Casa',
     price: 50,
@@ -341,7 +341,7 @@ const CATALOG_ITEMS = [
   {
     id: 'paseo-sorpresa',
     category: 'servicios',
-    categoryLabel: 'Servicios',
+    categoryLabel: 'Servicios · Él',
     emoji: '🌟',
     title: 'Paseo Sorpresa',
     price: 70,
@@ -363,7 +363,7 @@ const CATALOG_ITEMS = [
   {
     id: 'clases-baile',
     category: 'servicios',
-    categoryLabel: 'Servicios',
+    categoryLabel: 'Servicios · Él',
     emoji: '💃',
     title: 'Clases de Baile Personalizadas',
     price: 5,
@@ -388,7 +388,7 @@ const CATALOG_ITEMS = [
   {
     id: 'acompanamiento-diligencias',
     category: 'servicios',
-    categoryLabel: 'Servicios',
+    categoryLabel: 'Servicios · Él',
     emoji: '🚗',
     title: 'Acompañamiento a Diligencias y Escolta',
     price: 5,
@@ -409,7 +409,7 @@ const CATALOG_ITEMS = [
   {
     id: 'jueguito-rol',
     category: 'servicios',
-    categoryLabel: 'Servicios',
+    categoryLabel: 'Servicios · Él',
     emoji: '🤫',
     title: 'Jueguito de rol',
     price: 35,
@@ -431,6 +431,84 @@ const CATALOG_ITEMS = [
     leadTime: '1 semana antes',
     leadTimeDays: 7,
     tags: ['Íntimo', 'En casa', 'Mensual']
+  },
+
+  // ================= PREMIOS DE ELLA (4) =================
+  {
+    id: 'ella-santa-elena',
+    category: 'ella',
+    categoryLabel: 'Premios de ella',
+    emoji: '⛰️',
+    title: 'Subidita a Santa Elena a algún restaurante',
+    price: null,
+    priceLabel: 'Precio por definir',
+    shortDesc: 'Plan para subir a Santa Elena y compartir en un restaurante con buen ambiente, comida rica y aire fresco.',
+    fullDesc: 'Una escapada cerquita de la ciudad: subimos a Santa Elena sin afán, escogemos un restaurante bonito y disfrutamos una comida especial rodeados de naturaleza.',
+    conditions: [
+      'Precio en ֏ pendiente por acordar entre ambos.',
+      'Presupuesto y restaurante acordados previamente.'
+    ],
+    schedule: 'A convenir según disponibilidad',
+    leadTime: 'Por acordar',
+    leadTimeDays: 2,
+    tags: ['De ella', 'Salida', 'Gastronomía', 'Santa Elena']
+  },
+  {
+    id: 'ella-vueltica-oriente',
+    category: 'ella',
+    categoryLabel: 'Premios de ella',
+    emoji: '🛣️',
+    title: 'Vueltica por Oriente',
+    price: null,
+    priceLabel: 'Precio por definir',
+    shortDesc: 'Paseo relajado por el Oriente antioqueño para cambiar de aire, parar donde nos provoque y disfrutar juntos.',
+    fullDesc: 'Un recorrido sin prisa por los pueblos o miradores del Oriente antioqueño: buena música en el camino, paradas improvisadas por café o algo rico y tiempo de calidad lejos de la rutina.',
+    conditions: [
+      'Precio en ֏ pendiente por acordar entre ambos.',
+      'Acordar ruta, horario y presupuesto previamente.'
+    ],
+    schedule: 'Fin de semana o día libre a convenir',
+    leadTime: 'Por acordar',
+    leadTimeDays: 3,
+    tags: ['De ella', 'Paseo', 'Oriente']
+  },
+  {
+    id: 'ella-gastronomia-autor',
+    category: 'ella',
+    categoryLabel: 'Premios de ella',
+    emoji: '🍽️',
+    title: 'Experiencia gastronómica de autor',
+    price: null,
+    priceLabel: 'Precio por definir',
+    shortDesc: 'Una cita especial en un restaurante de cocina de autor para descubrir sabores y platos creativos.',
+    fullDesc: 'Nos arreglamos y nos regalamos una experiencia gastronómica de autor en un restaurante distinto: probar propuestas creativas, maridajes y disfrutar de una velada inolvidable.',
+    conditions: [
+      'Precio en ֏ pendiente por acordar entre ambos.',
+      'Reservar restaurante y acordar presupuesto previamente.'
+    ],
+    schedule: 'Según reserva del restaurante',
+    leadTime: 'Por acordar',
+    leadTimeDays: 5,
+    tags: ['De ella', 'Gastronomía', 'Especial']
+  },
+  {
+    id: 'ella-jugar-billar',
+    category: 'ella',
+    categoryLabel: 'Premios de ella',
+    emoji: '🎱',
+    title: 'Ir a jugar billar',
+    price: null,
+    priceLabel: 'Precio por definir',
+    shortDesc: 'Un plan divertido y relajado para ir a jugar billar, retarnos entre risas y pasar un buen rato.',
+    fullDesc: 'Tarde o noche distinta entre tacos, carambolas y competencia sana: vamos a jugar billar, nos acompañamos con algo de tomar y disfrutamos un plan sencillo pero buenísimo.',
+    conditions: [
+      'Precio en ֏ pendiente por acordar entre ambos.',
+      'Sujeto a disponibilidad de horario.'
+    ],
+    schedule: 'A convenir',
+    leadTime: 'Por acordar',
+    leadTimeDays: 1,
+    tags: ['De ella', 'Juegos', 'Salida']
   },
 
   // ================= PASES ESPECIALES Y COMODINES (6) =================
@@ -592,7 +670,7 @@ const CURRENCY_INFO = {
   ]
 };
 
-// 11 actividades para ganar puntos con definición exacta de cuándo cuentan
+// 12 actividades para ganar puntos con definición exacta de cuándo cuentan
 const EARNING_ACTIVITIES = [
   {
     id: 'earn-mesa',
@@ -703,6 +781,16 @@ const EARNING_ACTIVITIES = [
     shortWhat: 'Proponer, organizar o sacar adelante un plan para compartir en pareja sin esperar a que el otro lo haga.',
     criteria: 'Se considera ganado cuando propones una idea concreta (actividad, día u horario) y ambos acuerdan realizarla o se concreta efectivamente. No aplica para preguntas vagas como "¿qué hacemos hoy?".',
     example: 'Ejemplo: Proponer y coordinar una salida a comer, armar una noche de película o planear una escapada de domingo.'
+  },
+  {
+    id: 'earn-detalle-mano',
+    emoji: '💌',
+    title: 'Detalle hecho a mano (en democracia)',
+    points: 5,
+    both: false,
+    shortWhat: 'Sorprender con un detalle no planeado hecho a mano (una carta, manualidad o gesto significativo no necesariamente comprado).',
+    criteria: 'Sujeto a votación democrática entre ambos. Contrapropuesta activa: +5 ֏ únicamente por detalles hechos a mano o con esfuerzo personal (frente a la idea inicial de +3 ֏ por detalles no planeados), para no convertir los ֏ en una forma de "comprar puntos".',
+    example: 'Ejemplo: Escribir una carta a mano, hacer una ilustración, preparar algo artesanal o crear un gesto único sin comprarlo.'
   }
 ];
 
